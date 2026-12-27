@@ -1,0 +1,2 @@
+10 ['["Selected summary, products, countries, monthly, forecast, segments, anomalies", "summary completed", "products completed", "countries completed", "monthly completed", "forecast completed", "segments completed", "anomalies completed"]', '{"Rows": 170, "Duplicates": 0, "Missing or invalid": {"InvoiceNo": 0, "StockCode": 0, "Description": 0, "Quantity": 0, "InvoiceDate": 0, "UnitPrice": 0, "CustomerID": 0, "Country": 0}, "Retained": 170, "Excluded": 0, "Line types": {"Sale": 161, "Return": 9}}']
+UI and local routing OK

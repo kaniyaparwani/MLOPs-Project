@@ -1,0 +1,66 @@
+{'Rows': 541909, 'Duplicates': 5268, 'Missing or invalid': {'InvoiceNo': 0, 'StockCode': 0, 'Description': 1454, 'Quantity': 0, 'InvoiceDate': 0, 'UnitPrice': 0, 'CustomerID': 135080, 'Country': 0}, 'Retained': 541909, 'Excluded': 0, 'Line types': {'Sale': 531283, 'Return': 10624, 'Adjustment': 2}}
+summary               size          sum
+Type                           
+Adjustment       2    -22124.12
+Return       10624   -896812.49
+Sale        531283  10666684.54
+products                                       Product    Revenue
+StockCode                                               
+DOT                            DOTCOM POSTAGE  206245.48
+22423                REGENCY CAKESTAND 3 TIER  164762.19
+47566                           PARTY BUNTING   98302.98
+85123A     WHITE HANGING HEART T-LIGHT HOLDER   97894.50
+85099B                JUMBO BAG RED RETROSPOT   92356.03
+23084                      RABBIT NIGHT LIGHT   66756.59
+POST                                  POSTAGE   66230.64
+22086          PAPER CHAIN KIT 50'S CHRISTMAS   63791.94
+84879           ASSORTED COLOUR BIRD ORNAMENT   58959.73
+79321                           CHILLI LIGHTS   53768.06
+countries                    Revenue
+Country                   
+United Kingdom  8187806.36
+Netherlands      284661.54
+EIRE             263276.82
+Germany          221698.21
+France           197403.90
+Australia        137077.27
+Switzerland       56385.35
+Spain             54774.58
+Belgium           40910.96
+Sweden            36595.91
+monthly                 Revenue
+InvoiceDate            
+2010-12       748957.02
+2011-01       560000.26
+2011-02       498062.65
+2011-03       683267.08
+2011-04       493207.12
+2011-05       723333.51
+2011-06       691123.12
+2011-07       681300.11
+2011-08       682680.51
+2011-09      1019687.62
+2011-10      1070704.67
+2011-11      1461756.25
+2011-12       433668.01
+forecast                      Validation estimate  Absolute error      Actual  Next 28 days
+Linear                        1143392.97       199200.05  1342593.02    1523350.93
+Forest                         982476.52       360116.50  1342593.02           NaN
+Repeat last 28 days           1125316.54       217276.48  1342593.02           NaN
+segments        Customers  MeanOrders  MeanSpend  MeanDays
+Group                                            
+0           1687        3.55    1405.56     46.36
+1            731       13.65    8018.89     12.94
+2           1920        1.34     353.34    161.16
+anomalies                Revenue   Score
+InvoiceDate                   
+2011-11-14   112141.11  0.8163
+2011-09-20   109286.21  0.8086
+2011-12-08    81417.78  0.7129
+2011-11-23    78480.70  0.6846
+2011-02-06     3457.11  0.6376
+2011-10-05    75244.43  0.6361
+2011-12-07    75076.22  0.6361
+2011-01-05    -1566.23  0.6341
+2011-03-13     4137.62  0.6241
+2011-11-29    72219.20  0.6085
