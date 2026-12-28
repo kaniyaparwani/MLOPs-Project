@@ -1,0 +1,13 @@
+{"ts": "2026-12-28T18:03:33.687047+00:00", "event": "file_validated", "file_type": ".csv", "row_count": 5000, "duplicates_removed": 0, "invalid_rows_removed": 0}
+{"ts": "2026-12-28T18:03:33.713238+00:00", "event": "agent_request", "run_id": "19d372b4aa3b4f418e1a304f0f1f8756", "backend": "local-cpu nodes", "mode": "local", "row_count": 5000}
+{"ts": "2026-12-28T18:03:33.725759+00:00", "event": "agent_plan", "run_id": "19d372b4aa3b4f418e1a304f0f1f8756", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T18:03:36.420859+00:00", "event": "tool_execution", "run_id": "19d372b4aa3b4f418e1a304f0f1f8756", "tool": "forecast", "attempt": 1, "status": "completed", "duration_ms": 2702}
+{"ts": "2026-12-28T18:03:36.421861+00:00", "event": "agent_complete", "run_id": "19d372b4aa3b4f418e1a304f0f1f8756", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 2718}
+{"ts": "2026-12-28T18:03:37.628505+00:00", "event": "agent_request", "run_id": "1cd42e57811b4f56b3d537f73f57191a", "backend": "local-cpu nodes", "mode": "local", "row_count": 5000}
+{"ts": "2026-12-28T18:03:37.645717+00:00", "event": "agent_plan", "run_id": "1cd42e57811b4f56b3d537f73f57191a", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T18:03:37.783289+00:00", "event": "tool_execution", "run_id": "1cd42e57811b4f56b3d537f73f57191a", "tool": "segments", "attempt": 1, "status": "completed", "duration_ms": 140}
+{"ts": "2026-12-28T18:03:37.783289+00:00", "event": "agent_complete", "run_id": "1cd42e57811b4f56b3d537f73f57191a", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 155}
+{"ts": "2026-12-28T18:03:38.117469+00:00", "event": "agent_request", "run_id": "8c97eacef2a841d7b1e295b185b0c710", "backend": "local-cpu nodes", "mode": "local", "row_count": 5000}
+{"ts": "2026-12-28T18:03:38.121511+00:00", "event": "agent_plan", "run_id": "8c97eacef2a841d7b1e295b185b0c710", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T18:03:38.345392+00:00", "event": "tool_execution", "run_id": "8c97eacef2a841d7b1e295b185b0c710", "tool": "anomalies", "attempt": 1, "status": "completed", "duration_ms": 235}
+{"ts": "2026-12-28T18:03:38.345392+00:00", "event": "agent_complete", "run_id": "8c97eacef2a841d7b1e295b185b0c710", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 235}

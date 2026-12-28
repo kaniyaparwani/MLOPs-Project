@@ -1,0 +1,9 @@
+﻿InvoiceNo,StockCode,Description,Quantity,InvoiceDate,UnitPrice,CustomerID,Country
+1001,S001,Tea,2,2025-01-01,10,11,France
+1002,S002,Coffee,3,2025-01-05,5,12,UK
+1003,S001,Tea,1,2025-02-03,10,11,France
+C1004,S001,Tea,-1,2025-02-06,10,11,France
+1005,S003,Mug,4,2025-02-09,2.5,13,Germany
+1006,S002,Coffee,2,2025-03-02,5,12,UK
+1007,S003,Mug,1,2025-03-10,2.5,13,Germany
+1008,S004,Cocoa,4,2025-03-20,3.25,14,France

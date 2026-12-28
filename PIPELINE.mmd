@@ -1,0 +1,13 @@
+flowchart TD
+  A[Upload CSV or XLSX / demo] --> B[Validate schema and clean transaction records]
+  B --> C[Profile + quality audit + KPIs]
+  C --> D[Question + available schema]
+  D --> E[Validated plan: Gemini optional or local planner]
+  E --> F{Valid approved plan?}
+  F -- No --> X[Clarification / unsupported guidance]
+  F -- Yes --> G[Execute one allowlisted analysis step]
+  G --> H[Verify result and metric/scope]
+  H --> I{More tools or bounded retry?}
+  I -- Yes --> G
+  I -- No --> J[Deterministic explanation + optional qualitative note]
+  J --> K[Tables, Matplotlib charts / SVG fallback, trace and downloadable report]

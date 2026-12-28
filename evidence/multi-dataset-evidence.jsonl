@@ -1,0 +1,41 @@
+{"ts": "2026-12-28T18:03:16.229043+00:00", "event": "file_validated", "file_type": ".csv", "row_count": 8, "duplicates_removed": 0, "invalid_rows_removed": 0}
+{"ts": "2026-12-28T18:03:16.253570+00:00", "event": "agent_request", "run_id": "48f3481115d84c23a4a06af60cc1596b", "backend": "local-cpu nodes", "mode": "local", "row_count": 8}
+{"ts": "2026-12-28T18:03:16.263053+00:00", "event": "agent_plan", "run_id": "48f3481115d84c23a4a06af60cc1596b", "mode": "local planning", "step_count": 3}
+{"ts": "2026-12-28T18:03:16.264988+00:00", "event": "tool_execution", "run_id": "48f3481115d84c23a4a06af60cc1596b", "tool": "revenue", "attempt": 1, "status": "completed", "duration_ms": 14}
+{"ts": "2026-12-28T18:03:16.273207+00:00", "event": "tool_execution", "run_id": "48f3481115d84c23a4a06af60cc1596b", "tool": "products", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.273207+00:00", "event": "tool_execution", "run_id": "48f3481115d84c23a4a06af60cc1596b", "tool": "monthly", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.277322+00:00", "event": "agent_complete", "run_id": "48f3481115d84c23a4a06af60cc1596b", "backend": "local-cpu nodes", "status": "completed", "result_count": 3, "duration_ms": 14}
+{"ts": "2026-12-28T18:03:16.331271+00:00", "event": "file_validated", "file_type": ".csv", "row_count": 7, "duplicates_removed": 1, "invalid_rows_removed": 3}
+{"ts": "2026-12-28T18:03:16.345586+00:00", "event": "agent_request", "run_id": "8f47ef5d09dc414198e327e440284cc6", "backend": "local-cpu nodes", "mode": "local", "row_count": 7}
+{"ts": "2026-12-28T18:03:16.347585+00:00", "event": "agent_plan", "run_id": "8f47ef5d09dc414198e327e440284cc6", "mode": "local planning", "step_count": 3}
+{"ts": "2026-12-28T18:03:16.349585+00:00", "event": "tool_execution", "run_id": "8f47ef5d09dc414198e327e440284cc6", "tool": "revenue", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.351588+00:00", "event": "tool_execution", "run_id": "8f47ef5d09dc414198e327e440284cc6", "tool": "products", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.353486+00:00", "event": "tool_execution", "run_id": "8f47ef5d09dc414198e327e440284cc6", "tool": "monthly", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.353486+00:00", "event": "agent_complete", "run_id": "8f47ef5d09dc414198e327e440284cc6", "backend": "local-cpu nodes", "status": "completed", "result_count": 3, "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.427060+00:00", "event": "file_validated", "file_type": ".xlsx", "row_count": 3, "duplicates_removed": 0, "invalid_rows_removed": 0}
+{"ts": "2026-12-28T18:03:16.442966+00:00", "event": "agent_request", "run_id": "346366f26bf247fba1143fa5f37792ae", "backend": "local-cpu nodes", "mode": "local", "row_count": 3}
+{"ts": "2026-12-28T18:03:16.447673+00:00", "event": "agent_plan", "run_id": "346366f26bf247fba1143fa5f37792ae", "mode": "local planning", "step_count": 3}
+{"ts": "2026-12-28T18:03:16.449671+00:00", "event": "tool_execution", "run_id": "346366f26bf247fba1143fa5f37792ae", "tool": "revenue", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.450674+00:00", "event": "tool_execution", "run_id": "346366f26bf247fba1143fa5f37792ae", "tool": "products", "attempt": 1, "status": "completed", "duration_ms": 15}
+{"ts": "2026-12-28T18:03:16.458347+00:00", "event": "tool_execution", "run_id": "346366f26bf247fba1143fa5f37792ae", "tool": "monthly", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.458347+00:00", "event": "agent_complete", "run_id": "346366f26bf247fba1143fa5f37792ae", "backend": "local-cpu nodes", "status": "completed", "result_count": 3, "duration_ms": 15}
+{"ts": "2026-12-28T18:03:16.599517+00:00", "event": "file_validated", "file_type": ".csv", "row_count": 5000, "duplicates_removed": 0, "invalid_rows_removed": 0}
+{"ts": "2026-12-28T18:03:16.630285+00:00", "event": "agent_request", "run_id": "a45d2ac31ee04e82aee74b2a288ccbc1", "backend": "local-cpu nodes", "mode": "local", "row_count": 5000}
+{"ts": "2026-12-28T18:03:16.636175+00:00", "event": "agent_plan", "run_id": "a45d2ac31ee04e82aee74b2a288ccbc1", "mode": "local planning", "step_count": 3}
+{"ts": "2026-12-28T18:03:16.646333+00:00", "event": "tool_execution", "run_id": "a45d2ac31ee04e82aee74b2a288ccbc1", "tool": "revenue", "attempt": 1, "status": "completed", "duration_ms": 14}
+{"ts": "2026-12-28T18:03:16.653157+00:00", "event": "tool_execution", "run_id": "a45d2ac31ee04e82aee74b2a288ccbc1", "tool": "products", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.661360+00:00", "event": "tool_execution", "run_id": "a45d2ac31ee04e82aee74b2a288ccbc1", "tool": "monthly", "attempt": 1, "status": "completed", "duration_ms": 15}
+{"ts": "2026-12-28T18:03:16.661360+00:00", "event": "agent_complete", "run_id": "a45d2ac31ee04e82aee74b2a288ccbc1", "backend": "local-cpu nodes", "status": "completed", "result_count": 3, "duration_ms": 30}
+{"ts": "2026-12-28T18:03:16.703280+00:00", "event": "file_validated", "file_type": ".csv", "row_count": 2, "duplicates_removed": 0, "invalid_rows_removed": 0}
+{"ts": "2026-12-28T18:03:16.714873+00:00", "event": "agent_request", "run_id": "fcd9fc9fc4eb4534948bd565bed6b7e7", "backend": "local-cpu nodes", "mode": "local", "row_count": 2}
+{"ts": "2026-12-28T18:03:16.717162+00:00", "event": "agent_plan", "run_id": "fcd9fc9fc4eb4534948bd565bed6b7e7", "mode": "local planning", "step_count": 3}
+{"ts": "2026-12-28T18:03:16.723445+00:00", "event": "tool_execution", "run_id": "fcd9fc9fc4eb4534948bd565bed6b7e7", "tool": "revenue", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.725537+00:00", "event": "tool_execution", "run_id": "fcd9fc9fc4eb4534948bd565bed6b7e7", "tool": "products", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.726994+00:00", "event": "tool_execution", "run_id": "fcd9fc9fc4eb4534948bd565bed6b7e7", "tool": "monthly", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T18:03:16.726994+00:00", "event": "agent_complete", "run_id": "fcd9fc9fc4eb4534948bd565bed6b7e7", "backend": "local-cpu nodes", "status": "completed", "result_count": 3, "duration_ms": 15}
+{"ts": "2026-12-28T18:03:16.749287+00:00", "event": "request_validation_failed", "error_type": "DataError"}
+{"ts": "2026-12-28T18:03:16.756302+00:00", "event": "request_validation_failed", "error_type": "DataError"}
+{"ts": "2026-12-28T18:03:16.761095+00:00", "event": "request_validation_failed", "error_type": "DataError"}
+{"ts": "2026-12-28T18:03:16.766504+00:00", "event": "request_validation_failed", "error_type": "DataError"}
+{"ts": "2026-12-28T18:03:16.793409+00:00", "event": "request_validation_failed", "error_type": "DataError"}
+{"ts": "2026-12-28T18:03:16.796464+00:00", "event": "request_validation_failed", "error_type": "DataError"}

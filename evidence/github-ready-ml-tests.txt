@@ -1,0 +1,71 @@
+test_bounded_retry (test_core.AgentTests.test_bounded_retry) ... ok
+test_country_filter (test_core.AgentTests.test_country_filter) ... ok
+test_country_unknown_clarification (test_core.AgentTests.test_country_unknown_clarification) ... ok
+test_custom_filters (test_core.AgentTests.test_custom_filters) ... ok
+test_date_range (test_core.AgentTests.test_date_range) ... ok
+test_explicit_months (test_core.AgentTests.test_explicit_months) ... ok
+test_export_and_chart (test_core.AgentTests.test_export_and_chart) ... ok
+test_followup (test_core.AgentTests.test_followup) ... ok
+test_gemini_failure (test_core.AgentTests.test_gemini_failure) ... ok
+test_mixed_unknown_country (test_core.AgentTests.test_mixed_unknown_country) ... ok
+test_ml_disabled (test_core.AgentTests.test_ml_disabled) ... ok
+test_ml_wrong_horizon (test_core.AgentTests.test_ml_wrong_horizon) ... ok
+test_monthly_and_comparison (test_core.AgentTests.test_monthly_and_comparison) ... ok
+test_multiple_flags (test_core.AgentTests.test_multiple_flags) ... ok
+test_multiple_steps (test_core.AgentTests.test_multiple_steps) ... ok
+test_no_rows (test_core.AgentTests.test_no_rows) ... ok
+test_partial_result (test_core.AgentTests.test_partial_result) ... ok
+test_plan_invalid (test_core.AgentTests.test_plan_invalid) ... ok
+test_profile (test_core.AgentTests.test_profile) ... ok
+test_profile_payload (test_core.AgentTests.test_profile_payload) ... ok
+test_quality (test_core.AgentTests.test_quality) ... ok
+test_reject_wrong_gemini_scope (test_core.AgentTests.test_reject_wrong_gemini_scope) ... ok
+test_top_five (test_core.AgentTests.test_top_five) ... ok
+test_top_two_by_metric (test_core.AgentTests.test_top_two_by_metric) ... ok
+test_unsupported (test_core.AgentTests.test_unsupported) ... ok
+test_verified_plan_with_optional_client (test_core.AgentTests.test_verified_plan_with_optional_client) ... ok
+test_audit_reconciles (test_core.DataTests.test_audit_reconciles) ... ok
+test_cancellation_priority (test_core.DataTests.test_cancellation_priority) ... ok
+test_compare_zero_and_missing (test_core.DataTests.test_compare_zero_and_missing) ... ok
+test_csv (test_core.DataTests.test_csv) ... ok
+test_demo_totals (test_core.DataTests.test_demo_totals) ... ok
+test_duplicates_opt_in (test_core.DataTests.test_duplicates_opt_in) ... ok
+test_empty_unsupported_malformed (test_core.DataTests.test_empty_unsupported_malformed) ... ok
+test_excel (test_core.DataTests.test_excel) ... ok
+test_filter_exact_and_date (test_core.DataTests.test_filter_exact_and_date) ... ok
+test_formula_safe_export (test_core.DataTests.test_formula_safe_export) ... ok
+test_header_normalization (test_core.DataTests.test_header_normalization) ... ok
+test_invalid_all (test_core.DataTests.test_invalid_all) ... ok
+test_missing_columns (test_core.DataTests.test_missing_columns) ... ok
+test_missing_optional_values (test_core.DataTests.test_missing_optional_values) ... ok
+test_signed_revenue (test_core.DataTests.test_signed_revenue) ... ok
+test_zero_unusual_retained (test_core.DataTests.test_zero_unusual_retained) ... ok
+test_actual_langgraph (test_core.FullGraphTests.test_actual_langgraph) ... skipped 'LangGraph is not installed'
+test_extensions (test_core.OptionalMLTests.test_extensions) ... ok
+test_actual_desktop_file_picker_and_exports (test_dataset_uploads.DatasetUploadTests.test_actual_desktop_file_picker_and_exports) ... ok
+test_clean_csv_full_reporting (test_dataset_uploads.DatasetUploadTests.test_clean_csv_full_reporting) ... ok
+test_dirty_csv_cleaning (test_dataset_uploads.DatasetUploadTests.test_dirty_csv_cleaning) ... ok
+test_excel_aliases_and_mixed_dates (test_dataset_uploads.DatasetUploadTests.test_excel_aliases_and_mixed_dates) ... ok
+test_formula_like_product_text_is_safe_in_report_csv (test_dataset_uploads.DatasetUploadTests.test_formula_like_product_text_is_safe_in_report_csv) ... ok
+test_invalid_uploads_are_rejected_and_previous_data_preserved (test_dataset_uploads.DatasetUploadTests.test_invalid_uploads_are_rejected_and_previous_data_preserved) ... ok
+test_large_csv_and_exports (test_dataset_uploads.DatasetUploadTests.test_large_csv_and_exports) ... ok
+test_optional_ml_on_uploaded_large_dataset (test_dataset_uploads.DatasetUploadTests.test_optional_ml_on_uploaded_large_dataset) ... ok
+test_returns_only (test_dataset_uploads.DatasetUploadTests.test_returns_only) ... ok
+test_unknown_entity_plus_date_is_not_silently_ignored (test_dataset_uploads.DatasetUploadTests.test_unknown_entity_plus_date_is_not_silently_ignored) ... ok
+test_real_desktop_demo_and_analysis (test_desktop.DesktopSmokeTests.test_real_desktop_demo_and_analysis) ... ok
+test_assets_and_health (test_http.HandlerTests.test_assets_and_health) ... ok
+test_bad_upload (test_http.HandlerTests.test_bad_upload) ... ok
+test_demo_agent_chart_export (test_http.HandlerTests.test_demo_agent_chart_export) ... ok
+test_foreign_origin (test_http.HandlerTests.test_foreign_origin) ... ok
+test_sessions_isolated (test_http.HandlerTests.test_sessions_isolated) ... ok
+test_upload_and_filter (test_http.HandlerTests.test_upload_and_filter) ... ok
+setUpClass (test_http.HttpTests) ... skipped 'Loopback sockets blocked by environment; in-memory handler tests run separately.'
+test_http_error_redacted (test_llm_transport.GeminiTransportTests.test_http_error_redacted) ... ok
+test_network_failure_retains_local_analysis (test_llm_transport.GeminiTransportTests.test_network_failure_retains_local_analysis) ... ok
+test_rest_header_and_response (test_llm_transport.GeminiTransportTests.test_rest_header_and_response) ... ok
+test_demo_and_question (test_streamlit.StreamlitSmokeTests.test_demo_and_question) ... skipped 'Streamlit is not installed'
+
+----------------------------------------------------------------------
+Ran 65 tests in 15.036s
+
+OK (skipped=3)

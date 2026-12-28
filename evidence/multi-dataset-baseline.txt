@@ -1,0 +1,47 @@
+test_actual_desktop_file_picker_and_exports (test_dataset_uploads.DatasetUploadTests.test_actual_desktop_file_picker_and_exports) ... ok
+test_clean_csv_full_reporting (test_dataset_uploads.DatasetUploadTests.test_clean_csv_full_reporting) ... ok
+test_dirty_csv_cleaning (test_dataset_uploads.DatasetUploadTests.test_dirty_csv_cleaning) ... FAIL
+test_excel_aliases_and_mixed_dates (test_dataset_uploads.DatasetUploadTests.test_excel_aliases_and_mixed_dates) ... ok
+test_invalid_uploads_are_rejected_and_previous_data_preserved (test_dataset_uploads.DatasetUploadTests.test_invalid_uploads_are_rejected_and_previous_data_preserved) ... 
+  test_invalid_uploads_are_rejected_and_previous_data_preserved (test_dataset_uploads.DatasetUploadTests.test_invalid_uploads_are_rejected_and_previous_data_preserved) (file='ambiguous_header.csv') ... FAIL
+test_large_csv_and_exports (test_dataset_uploads.DatasetUploadTests.test_large_csv_and_exports) ... ok
+test_returns_only (test_dataset_uploads.DatasetUploadTests.test_returns_only) ... ok
+test_unknown_entity_plus_date_is_not_silently_ignored (test_dataset_uploads.DatasetUploadTests.test_unknown_entity_plus_date_is_not_silently_ignored) ... FAIL
+test_assets_and_health (test_http.HandlerTests.test_assets_and_health) ... ok
+test_bad_upload (test_http.HandlerTests.test_bad_upload) ... ok
+test_demo_agent_chart_export (test_http.HandlerTests.test_demo_agent_chart_export) ... ok
+test_foreign_origin (test_http.HandlerTests.test_foreign_origin) ... ok
+test_sessions_isolated (test_http.HandlerTests.test_sessions_isolated) ... ok
+test_upload_and_filter (test_http.HandlerTests.test_upload_and_filter) ... ok
+
+======================================================================
+FAIL: test_dirty_csv_cleaning (test_dataset_uploads.DatasetUploadTests.test_dirty_csv_cleaning)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repository>/tests\test_dataset_uploads.py", line 155, in test_dirty_csv_cleaning
+    self.assertEqual(sum(x["net_revenue"] for x in r["results"][0]["rows"]),125)
+AssertionError: 112.0 != 125
+
+======================================================================
+FAIL: test_invalid_uploads_are_rejected_and_previous_data_preserved (test_dataset_uploads.DatasetUploadTests.test_invalid_uploads_are_rejected_and_previous_data_preserved) (file='ambiguous_header.csv')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repository>/tests\test_dataset_uploads.py", line 190, in test_invalid_uploads_are_rejected_and_previous_data_preserved
+    self.assertEqual(status,400,body[:300])
+AssertionError: 200 != 400 : b'{"dataset": {"profile": {"source": "ambiguous_header.csv", "input_rows": 1, "input_columns": 9, "retained_rows": 1, "fields": ["InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDate", "UnitPrice", "CustomerID", "Country", "Quantity.1"], "input_types": {"InvoiceNo": "str", "StockCode": "st'
+
+======================================================================
+FAIL: test_unknown_entity_plus_date_is_not_silently_ignored (test_dataset_uploads.DatasetUploadTests.test_unknown_entity_plus_date_is_not_silently_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repository>/tests\test_dataset_uploads.py", line 196, in test_unknown_entity_plus_date_is_not_silently_ignored
+    self.assertEqual(self.ask(c,"Revenue for Atlantis in February 2025")["status"],"clarification_required")
+AssertionError: 'completed' != 'clarification_required'
+- completed
++ clarification_required
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.291s
+
+FAILED (failures=3)

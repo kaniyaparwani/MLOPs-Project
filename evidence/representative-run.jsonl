@@ -1,0 +1,52 @@
+{"ts": "2026-12-28T17:52:50.647536+00:00", "event": "agent_request", "run_id": "d2b86eddd8664c6380c860ab9a0a95f1", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.660835+00:00", "event": "agent_plan", "run_id": "d2b86eddd8664c6380c860ab9a0a95f1", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "tool_execution", "run_id": "d2b86eddd8664c6380c860ab9a0a95f1", "tool": "profile", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_complete", "run_id": "d2b86eddd8664c6380c860ab9a0a95f1", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 15}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_request", "run_id": "87adf15bff3d457c85d7e906aca7f9ae", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_plan", "run_id": "87adf15bff3d457c85d7e906aca7f9ae", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "tool_execution", "run_id": "87adf15bff3d457c85d7e906aca7f9ae", "tool": "quality", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_complete", "run_id": "87adf15bff3d457c85d7e906aca7f9ae", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_request", "run_id": "d3a5748226e44a1ab093db6f2f856476", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_plan", "run_id": "d3a5748226e44a1ab093db6f2f856476", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "tool_execution", "run_id": "d3a5748226e44a1ab093db6f2f856476", "tool": "products", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_complete", "run_id": "d3a5748226e44a1ab093db6f2f856476", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_request", "run_id": "4b98e3f6379642f9b9ecb50bd03095dc", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_plan", "run_id": "4b98e3f6379642f9b9ecb50bd03095dc", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "tool_execution", "run_id": "4b98e3f6379642f9b9ecb50bd03095dc", "tool": "countries", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_complete", "run_id": "4b98e3f6379642f9b9ecb50bd03095dc", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_request", "run_id": "edab8a3d9524443abc7a725d2b69b23a", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.661736+00:00", "event": "agent_plan", "run_id": "edab8a3d9524443abc7a725d2b69b23a", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T17:52:50.678577+00:00", "event": "tool_execution", "run_id": "edab8a3d9524443abc7a725d2b69b23a", "tool": "revenue", "attempt": 1, "status": "completed", "duration_ms": 15}
+{"ts": "2026-12-28T17:52:50.678577+00:00", "event": "agent_complete", "run_id": "edab8a3d9524443abc7a725d2b69b23a", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 15}
+{"ts": "2026-12-28T17:52:50.678577+00:00", "event": "agent_request", "run_id": "be484407949044f9a2dc863e088a6a9b", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.678577+00:00", "event": "agent_plan", "run_id": "be484407949044f9a2dc863e088a6a9b", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T17:52:50.678577+00:00", "event": "tool_execution", "run_id": "be484407949044f9a2dc863e088a6a9b", "tool": "revenue", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.678577+00:00", "event": "agent_complete", "run_id": "be484407949044f9a2dc863e088a6a9b", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.678577+00:00", "event": "agent_request", "run_id": "3b1339a008fe4a2f84ee87c634ac704d", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.678577+00:00", "event": "agent_plan", "run_id": "3b1339a008fe4a2f84ee87c634ac704d", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T17:52:50.695886+00:00", "event": "tool_execution", "run_id": "3b1339a008fe4a2f84ee87c634ac704d", "tool": "compare_months", "attempt": 1, "status": "completed", "duration_ms": 15}
+{"ts": "2026-12-28T17:52:50.695886+00:00", "event": "agent_complete", "run_id": "3b1339a008fe4a2f84ee87c634ac704d", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 15}
+{"ts": "2026-12-28T17:52:50.695886+00:00", "event": "agent_request", "run_id": "fbf9f93ecbb34ecfaca2f2f2218a7545", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.695886+00:00", "event": "agent_plan", "run_id": "fbf9f93ecbb34ecfaca2f2f2218a7545", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T17:52:50.695886+00:00", "event": "tool_execution", "run_id": "fbf9f93ecbb34ecfaca2f2f2218a7545", "tool": "compare_months", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.695886+00:00", "event": "agent_complete", "run_id": "fbf9f93ecbb34ecfaca2f2f2218a7545", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.695886+00:00", "event": "agent_request", "run_id": "a7021ebf94534419b1a1183e793c6a23", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.711862+00:00", "event": "agent_plan", "run_id": "a7021ebf94534419b1a1183e793c6a23", "mode": "local planning", "step_count": 2}
+{"ts": "2026-12-28T17:52:50.711862+00:00", "event": "tool_execution", "run_id": "a7021ebf94534419b1a1183e793c6a23", "tool": "products", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.711862+00:00", "event": "tool_execution", "run_id": "a7021ebf94534419b1a1183e793c6a23", "tool": "monthly", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.711862+00:00", "event": "agent_complete", "run_id": "a7021ebf94534419b1a1183e793c6a23", "backend": "local-cpu nodes", "status": "completed", "result_count": 2, "duration_ms": 15}
+{"ts": "2026-12-28T17:52:50.711862+00:00", "event": "agent_request", "run_id": "b996004b4e3045218096e86d26787b7c", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.711862+00:00", "event": "agent_plan", "run_id": "b996004b4e3045218096e86d26787b7c", "mode": "local planning", "step_count": 2}
+{"ts": "2026-12-28T17:52:50.711862+00:00", "event": "tool_execution", "run_id": "b996004b4e3045218096e86d26787b7c", "tool": "transactions", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "tool_execution", "run_id": "b996004b4e3045218096e86d26787b7c", "tool": "transactions", "attempt": 1, "status": "completed", "duration_ms": 15}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "agent_complete", "run_id": "b996004b4e3045218096e86d26787b7c", "backend": "local-cpu nodes", "status": "completed", "result_count": 2, "duration_ms": 15}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "agent_request", "run_id": "4aa411e616794f2bbac1af78028ff477", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "agent_plan", "run_id": "4aa411e616794f2bbac1af78028ff477", "mode": "local planning", "step_count": 1}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "tool_execution", "run_id": "4aa411e616794f2bbac1af78028ff477", "tool": "revenue", "attempt": 1, "status": "completed", "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "agent_complete", "run_id": "4aa411e616794f2bbac1af78028ff477", "backend": "local-cpu nodes", "status": "completed", "result_count": 1, "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "agent_request", "run_id": "d6035be5f30e4f14bf6fc0654f895728", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "agent_complete", "run_id": "d6035be5f30e4f14bf6fc0654f895728", "backend": "local-cpu nodes", "status": "clarification_required", "result_count": 0, "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "agent_request", "run_id": "65c15fec8c7a47b18894b9ac8e58c9c4", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "agent_complete", "run_id": "65c15fec8c7a47b18894b9ac8e58c9c4", "backend": "local-cpu nodes", "status": "unsupported", "result_count": 0, "duration_ms": 0}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "agent_request", "run_id": "37f6f3d82ad74d67b3a1c4d174b3ec80", "backend": "local-cpu nodes", "mode": "local", "row_count": 170}
+{"ts": "2026-12-28T17:52:50.728406+00:00", "event": "agent_complete", "run_id": "37f6f3d82ad74d67b3a1c4d174b3ec80", "backend": "local-cpu nodes", "status": "unsupported", "result_count": 0, "duration_ms": 0}

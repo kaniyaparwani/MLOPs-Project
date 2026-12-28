@@ -1,0 +1,2 @@
+﻿InvoiceNo,StockCode,Description,Quantity,InvoiceDate,UnitPrice,CustomerID,Country
+1,A,Tea,bad,invalid,10,1,France

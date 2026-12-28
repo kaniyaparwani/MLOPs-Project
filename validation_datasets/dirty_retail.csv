@@ -1,0 +1,12 @@
+﻿InvoiceNo,StockCode,Description,Quantity,InvoiceDate,UnitPrice,CustomerID,Country
+1,A,Tea,2,2025-01-01,10,11,France
+ 1 , A , Tea ,2,2025-01-01,10,11,France
+2,B,Coffee,3,2025-01-15,5,,
+C3,A,Tea,-1,2025-02-03,10,11,France
+4,B,Coffee,2,2025-02-05,-1,12,UK
+5,B,Coffee,0,2025-02-06,5,12,UK
+6,A,Tea,100,2025-03-01,1,13,Germany
+7,A,Tea,not-a-number,2025-03-01,1,13,Germany
+8,A,Tea,10,invalid-date,1,13,Germany
+,A,Tea,10,2025-03-01,1,13,Germany
+10,A,,1,2025-03-02,2,13,Germany

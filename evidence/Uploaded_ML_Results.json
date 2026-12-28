@@ -1,0 +1,304 @@
+{
+  "file": "large_retail_5000.csv",
+  "dataset_rows": 5000,
+  "results": [
+    {
+      "question": "Forecast next 28 days",
+      "run": {
+        "run_id": "19d372b4aa3b4f418e1a304f0f1f8756",
+        "backend": "local-cpu nodes",
+        "status": "completed",
+        "mode": "local planning",
+        "plan": [
+          {
+            "tool": "forecast",
+            "metric": "net_revenue",
+            "limit": 10,
+            "filters": {}
+          }
+        ],
+        "results": [
+          {
+            "tool": "forecast",
+            "title": "Experimental 28-day forecast",
+            "rows": [
+              {
+                "model": "Linear Regression",
+                "validation_estimate": 6401.07,
+                "actual": 6005.75,
+                "absolute_error": 395.32,
+                "next_28_days": null
+              },
+              {
+                "model": "Random Forest",
+                "validation_estimate": 6385.31,
+                "actual": 6005.75,
+                "absolute_error": 379.56,
+                "next_28_days": null
+              },
+              {
+                "model": "Persistence",
+                "validation_estimate": 5971.5,
+                "actual": 6005.75,
+                "absolute_error": 34.25,
+                "next_28_days": 6005.75
+              }
+            ],
+            "explanation": "Selected Persistence; validation absolute error £34.25. Experimental next 28-day estimate: £6,005.75. One trailing validation block is not sufficient to establish production reliability.",
+            "metric": null,
+            "definition": "",
+            "scope": "All retained transactions",
+            "chart": {
+              "type": "bar",
+              "label": "model",
+              "value": "absolute_error"
+            },
+            "meta": {
+              "experimental": true,
+              "validation_cutoff": "2024-05-31",
+              "selected_model": "Persistence"
+            }
+          }
+        ],
+        "errors": [],
+        "trace": [
+          {
+            "stage": "understand",
+            "message": "Inspect available schema and requested metric, scope and output."
+          },
+          {
+            "stage": "plan",
+            "message": "Using deterministic local intent routing."
+          },
+          {
+            "stage": "decompose",
+            "message": "Selected approved tools: forecast"
+          },
+          {
+            "stage": "execute",
+            "message": "forecast completed (attempt 1).",
+            "tool": "forecast"
+          },
+          {
+            "stage": "verify",
+            "message": "Result structure and applicable numeric checks passed.",
+            "tool": "forecast"
+          },
+          {
+            "stage": "response",
+            "message": "Prepared response using verified tool outputs."
+          }
+        ],
+        "answer": "Experimental 28-day forecast — All retained transactions: Selected Persistence; validation absolute error £34.25. Experimental next 28-day estimate: £6,005.75. One trailing validation block is not sufficient to establish production reliability.",
+        "model_note": ""
+      }
+    },
+    {
+      "question": "Customer segments",
+      "run": {
+        "run_id": "1cd42e57811b4f56b3d537f73f57191a",
+        "backend": "local-cpu nodes",
+        "status": "completed",
+        "mode": "local planning",
+        "plan": [
+          {
+            "tool": "segments",
+            "metric": "net_revenue",
+            "limit": 10,
+            "filters": {}
+          }
+        ],
+        "results": [
+          {
+            "tool": "segments",
+            "title": "Experimental KMeans segments",
+            "rows": [
+              {
+                "cluster": 0,
+                "customers": 15,
+                "mean_orders": 48.6,
+                "mean_spend": 532.02,
+                "mean_recency_days": 1.0
+              },
+              {
+                "cluster": 1,
+                "customers": 55,
+                "mean_orders": 49.0,
+                "mean_spend": 387.27,
+                "mean_recency_days": 11.04
+              },
+              {
+                "cluster": 2,
+                "customers": 30,
+                "mean_orders": 48.0,
+                "mean_spend": 361.04,
+                "mean_recency_days": 10.93
+              }
+            ],
+            "explanation": "100 identified positive-sale customers grouped into three exploratory clusters; cluster IDs are arbitrary and are not verified customer classes.",
+            "metric": null,
+            "definition": "",
+            "scope": "All retained transactions",
+            "chart": {
+              "type": "bar",
+              "label": "cluster",
+              "value": "customers"
+            },
+            "meta": {
+              "experimental": true
+            }
+          }
+        ],
+        "errors": [],
+        "trace": [
+          {
+            "stage": "understand",
+            "message": "Inspect available schema and requested metric, scope and output."
+          },
+          {
+            "stage": "plan",
+            "message": "Using deterministic local intent routing."
+          },
+          {
+            "stage": "decompose",
+            "message": "Selected approved tools: segments"
+          },
+          {
+            "stage": "execute",
+            "message": "segments completed (attempt 1).",
+            "tool": "segments"
+          },
+          {
+            "stage": "verify",
+            "message": "Result structure and applicable numeric checks passed.",
+            "tool": "segments"
+          },
+          {
+            "stage": "response",
+            "message": "Prepared response using verified tool outputs."
+          }
+        ],
+        "answer": "Experimental KMeans segments — All retained transactions: 100 identified positive-sale customers grouped into three exploratory clusters; cluster IDs are arbitrary and are not verified customer classes.",
+        "model_note": ""
+      }
+    },
+    {
+      "question": "Unusual days",
+      "run": {
+        "run_id": "8c97eacef2a841d7b1e295b185b0c710",
+        "backend": "local-cpu nodes",
+        "status": "completed",
+        "mode": "local planning",
+        "plan": [
+          {
+            "tool": "anomalies",
+            "metric": "net_revenue",
+            "limit": 10,
+            "filters": {}
+          }
+        ],
+        "results": [
+          {
+            "tool": "anomalies",
+            "title": "Experimental unusual days",
+            "rows": [
+              {
+                "InvoiceDate": "2024-01-30",
+                "Revenue": 420.0,
+                "score": 0.6781
+              },
+              {
+                "InvoiceDate": "2024-02-14",
+                "Revenue": 420.0,
+                "score": 0.6781
+              },
+              {
+                "InvoiceDate": "2024-02-29",
+                "Revenue": 420.0,
+                "score": 0.6781
+              },
+              {
+                "InvoiceDate": "2024-05-14",
+                "Revenue": 405.0,
+                "score": 0.6305
+              },
+              {
+                "InvoiceDate": "2024-06-13",
+                "Revenue": 405.0,
+                "score": 0.6305
+              },
+              {
+                "InvoiceDate": "2024-04-14",
+                "Revenue": 397.5,
+                "score": 0.6273
+              },
+              {
+                "InvoiceDate": "2024-01-31",
+                "Revenue": 60.5,
+                "score": 0.6262
+              },
+              {
+                "InvoiceDate": "2024-05-15",
+                "Revenue": 60.5,
+                "score": 0.6262
+              },
+              {
+                "InvoiceDate": "2024-06-05",
+                "Revenue": 117.5,
+                "score": 0.6228
+              },
+              {
+                "InvoiceDate": "2024-03-01",
+                "Revenue": 62.0,
+                "score": 0.6111
+              }
+            ],
+            "explanation": "Isolation Forest ranked daily revenue for review. Anomaly scores are not evidence of fraud or confirmed errors.",
+            "metric": null,
+            "definition": "",
+            "scope": "All retained transactions",
+            "chart": {
+              "type": "bar",
+              "label": "InvoiceDate",
+              "value": "score"
+            },
+            "meta": {
+              "experimental": true
+            }
+          }
+        ],
+        "errors": [],
+        "trace": [
+          {
+            "stage": "understand",
+            "message": "Inspect available schema and requested metric, scope and output."
+          },
+          {
+            "stage": "plan",
+            "message": "Using deterministic local intent routing."
+          },
+          {
+            "stage": "decompose",
+            "message": "Selected approved tools: anomalies"
+          },
+          {
+            "stage": "execute",
+            "message": "anomalies completed (attempt 1).",
+            "tool": "anomalies"
+          },
+          {
+            "stage": "verify",
+            "message": "Result structure and applicable numeric checks passed.",
+            "tool": "anomalies"
+          },
+          {
+            "stage": "response",
+            "message": "Prepared response using verified tool outputs."
+          }
+        ],
+        "answer": "Experimental unusual days — All retained transactions: Isolation Forest ranked daily revenue for review. Anomaly scores are not evidence of fraud or confirmed errors.",
+        "model_note": ""
+      }
+    }
+  ]
+}

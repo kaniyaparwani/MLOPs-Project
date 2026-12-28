@@ -1,0 +1,449 @@
+{
+  "versions": {
+    "pandas": "2.3.1",
+    "numpy": "2.3.2",
+    "sklearn": "1.7.1",
+    "matplotlib": "3.11.2"
+  },
+  "cases": [
+    {
+      "question": "forecast next 28 days",
+      "run_id": "236db443229348aa84209eed2485bafa",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "forecast",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {}
+        }
+      ],
+      "results": [
+        {
+          "tool": "forecast",
+          "title": "Experimental 28-day forecast",
+          "rows": [
+            {
+              "model": "Linear Regression",
+              "validation_estimate": 469.93,
+              "actual": 482.0,
+              "absolute_error": 12.07,
+              "next_28_days": 453.7
+            },
+            {
+              "model": "Random Forest",
+              "validation_estimate": 454.73,
+              "actual": 482.0,
+              "absolute_error": 27.27,
+              "next_28_days": null
+            },
+            {
+              "model": "Persistence",
+              "validation_estimate": 426.0,
+              "actual": 482.0,
+              "absolute_error": 56.0,
+              "next_28_days": null
+            }
+          ],
+          "explanation": "Selected Linear Regression; validation absolute error £12.07. Experimental next 28-day estimate: £453.70. One trailing validation block is not sufficient to establish production reliability.",
+          "metric": null,
+          "definition": "",
+          "scope": "All retained transactions",
+          "chart": {
+            "type": "bar",
+            "label": "model",
+            "value": "absolute_error"
+          },
+          "meta": {
+            "experimental": true,
+            "validation_cutoff": "2025-05-22",
+            "selected_model": "Linear Regression"
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: forecast"
+        },
+        {
+          "stage": "execute",
+          "message": "forecast completed (attempt 1).",
+          "tool": "forecast"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "forecast"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Experimental 28-day forecast — All retained transactions: Selected Linear Regression; validation absolute error £12.07. Experimental next 28-day estimate: £453.70. One trailing validation block is not sufficient to establish production reliability.",
+      "model_note": ""
+    },
+    {
+      "question": "customer segments",
+      "run_id": "2039f9e9ccea414a9487a24e0cd6b33a",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "segments",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {}
+        }
+      ],
+      "results": [
+        {
+          "tool": "segments",
+          "title": "Experimental KMeans segments",
+          "rows": [
+            {
+              "cluster": 0,
+              "customers": 8,
+              "mean_orders": 12.0,
+              "mean_spend": 207.25,
+              "mean_recency_days": 5.5
+            },
+            {
+              "cluster": 1,
+              "customers": 4,
+              "mean_orders": 13.0,
+              "mean_spend": 223.75,
+              "mean_recency_days": 8.5
+            },
+            {
+              "cluster": 2,
+              "customers": 1,
+              "mean_orders": 13.0,
+              "mean_spend": 246.0,
+              "mean_recency_days": 0.0
+            }
+          ],
+          "explanation": "13 identified positive-sale customers grouped into three exploratory clusters; cluster IDs are arbitrary and are not verified customer classes.",
+          "metric": null,
+          "definition": "",
+          "scope": "All retained transactions",
+          "chart": {
+            "type": "bar",
+            "label": "cluster",
+            "value": "customers"
+          },
+          "meta": {
+            "experimental": true
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: segments"
+        },
+        {
+          "stage": "execute",
+          "message": "segments completed (attempt 1).",
+          "tool": "segments"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "segments"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Experimental KMeans segments — All retained transactions: 13 identified positive-sale customers grouped into three exploratory clusters; cluster IDs are arbitrary and are not verified customer classes.",
+      "model_note": ""
+    },
+    {
+      "question": "unusual days",
+      "run_id": "237e9b42b43d411dab067ed13767ee6b",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "anomalies",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {}
+        }
+      ],
+      "results": [
+        {
+          "tool": "anomalies",
+          "title": "Experimental unusual days",
+          "rows": [
+            {
+              "InvoiceDate": "2025-02-05",
+              "Revenue": 45.0,
+              "score": 0.7025
+            },
+            {
+              "InvoiceDate": "2025-03-13",
+              "Revenue": 45.0,
+              "score": 0.7025
+            },
+            {
+              "InvoiceDate": "2025-04-18",
+              "Revenue": 45.0,
+              "score": 0.7025
+            },
+            {
+              "InvoiceDate": "2025-05-24",
+              "Revenue": 45.0,
+              "score": 0.7025
+            },
+            {
+              "InvoiceDate": "2025-01-20",
+              "Revenue": -5.0,
+              "score": 0.6827
+            },
+            {
+              "InvoiceDate": "2025-04-06",
+              "Revenue": -5.0,
+              "score": 0.6827
+            },
+            {
+              "InvoiceDate": "2025-02-08",
+              "Revenue": -4.0,
+              "score": 0.6367
+            },
+            {
+              "InvoiceDate": "2025-04-25",
+              "Revenue": -4.0,
+              "score": 0.6367
+            },
+            {
+              "InvoiceDate": "2025-01-01",
+              "Revenue": -2.0,
+              "score": 0.6284
+            },
+            {
+              "InvoiceDate": "2025-03-18",
+              "Revenue": -2.0,
+              "score": 0.6284
+            }
+          ],
+          "explanation": "Isolation Forest ranked daily revenue for review. Anomaly scores are not evidence of fraud or confirmed errors.",
+          "metric": null,
+          "definition": "",
+          "scope": "All retained transactions",
+          "chart": {
+            "type": "bar",
+            "label": "InvoiceDate",
+            "value": "score"
+          },
+          "meta": {
+            "experimental": true
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: anomalies"
+        },
+        {
+          "stage": "execute",
+          "message": "anomalies completed (attempt 1).",
+          "tool": "anomalies"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "anomalies"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Experimental unusual days — All retained transactions: Isolation Forest ranked daily revenue for review. Anomaly scores are not evidence of fraud or confirmed errors.",
+      "model_note": ""
+    },
+    {
+      "question": "monthly trend and forecast",
+      "run_id": "6795b3a1402c43e8b10e93988916535b",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "monthly",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {}
+        },
+        {
+          "tool": "forecast",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {}
+        }
+      ],
+      "results": [
+        {
+          "tool": "monthly",
+          "title": "Monthly trend",
+          "rows": [
+            {
+              "month": "2025-01",
+              "net_revenue": 476.0
+            },
+            {
+              "month": "2025-02",
+              "net_revenue": 461.0
+            },
+            {
+              "month": "2025-03",
+              "net_revenue": 566.0
+            },
+            {
+              "month": "2025-04",
+              "net_revenue": 438.0
+            },
+            {
+              "month": "2025-05",
+              "net_revenue": 519.0
+            },
+            {
+              "month": "2025-06",
+              "net_revenue": 309.0
+            }
+          ],
+          "explanation": "6 represented month(s). Highest: 2025-03 (£566.00). The first and last months may be partial.",
+          "metric": "net_revenue",
+          "definition": "Signed Quantity × UnitPrice for all retained lines (including returns and adjustments).",
+          "scope": "All retained transactions",
+          "chart": {
+            "type": "line",
+            "label": "month",
+            "value": "net_revenue"
+          },
+          "meta": {
+            "row_count": 170
+          }
+        },
+        {
+          "tool": "forecast",
+          "title": "Experimental 28-day forecast",
+          "rows": [
+            {
+              "model": "Linear Regression",
+              "validation_estimate": 469.93,
+              "actual": 482.0,
+              "absolute_error": 12.07,
+              "next_28_days": 453.7
+            },
+            {
+              "model": "Random Forest",
+              "validation_estimate": 454.73,
+              "actual": 482.0,
+              "absolute_error": 27.27,
+              "next_28_days": null
+            },
+            {
+              "model": "Persistence",
+              "validation_estimate": 426.0,
+              "actual": 482.0,
+              "absolute_error": 56.0,
+              "next_28_days": null
+            }
+          ],
+          "explanation": "Selected Linear Regression; validation absolute error £12.07. Experimental next 28-day estimate: £453.70. One trailing validation block is not sufficient to establish production reliability.",
+          "metric": null,
+          "definition": "",
+          "scope": "All retained transactions",
+          "chart": {
+            "type": "bar",
+            "label": "model",
+            "value": "absolute_error"
+          },
+          "meta": {
+            "experimental": true,
+            "validation_cutoff": "2025-05-22",
+            "selected_model": "Linear Regression"
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: monthly, forecast"
+        },
+        {
+          "stage": "execute",
+          "message": "monthly completed (attempt 1).",
+          "tool": "monthly"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "monthly"
+        },
+        {
+          "stage": "execute",
+          "message": "forecast completed (attempt 1).",
+          "tool": "forecast"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "forecast"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Monthly trend — All retained transactions: 6 represented month(s). Highest: 2025-03 (£566.00). The first and last months may be partial.\n\nExperimental 28-day forecast — All retained transactions: Selected Linear Regression; validation absolute error £12.07. Experimental next 28-day estimate: £453.70. One trailing validation block is not sufficient to establish production reliability.",
+      "model_note": ""
+    }
+  ]
+}

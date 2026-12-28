@@ -1,0 +1,13 @@
+AUTONOMOUS RETAIL DATA ANALYST
+
+1. Extract this ZIP completely.
+2. Open the extracted MLOps-Retail-Analyst folder.
+3. Double-click start-desktop.bat for the offline desktop interface (verified).
+   Or double-click start.bat for automatic browser/full-stack selection.
+4. Click Load sample data or upload a CSV/XLSX retail dataset.
+5. Open Ask Agent and try: Show monthly revenue and top five products.
+
+No API key is needed for local analysis.
+See README.md for the full Streamlit/LangGraph installation, optional ML,
+Gemini configuration and test commands. See evidence/TESTING.md for exactly
+what passed, what could not be verified, and actual saved results.

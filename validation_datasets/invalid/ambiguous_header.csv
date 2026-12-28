@@ -1,0 +1,2 @@
+﻿InvoiceNo,StockCode,Description,Quantity,InvoiceDate,UnitPrice,CustomerID,Country,Quantity
+1001,S001,Tea,2,2025-01-01,10,11,France,100

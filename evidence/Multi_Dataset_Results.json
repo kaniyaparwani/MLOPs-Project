@@ -1,0 +1,117 @@
+{
+  "data_type": "synthetic independent test fixtures",
+  "transport": "production HTTP handler in memory; separate real Tk desktop upload test",
+  "valid_uploads": [
+    {
+      "file": "clean_retail.csv",
+      "input_rows": 8,
+      "expected_retained": 8,
+      "actual_retained": 8,
+      "expected_net_revenue": 70.5,
+      "actual_net_revenue": 70.5,
+      "gross_sales": 80.5,
+      "return_revenue": -10.0,
+      "duplicates_removed": 0,
+      "invalid_rows_removed": 0,
+      "analysis_status": "completed",
+      "report_verified": true,
+      "settings": {}
+    },
+    {
+      "file": "dirty_retail.csv",
+      "input_rows": 11,
+      "expected_retained": 7,
+      "actual_retained": 7,
+      "expected_net_revenue": 125.0,
+      "actual_net_revenue": 125.0,
+      "gross_sales": 137.0,
+      "return_revenue": -10.0,
+      "duplicates_removed": 1,
+      "invalid_rows_removed": 3,
+      "analysis_status": "completed",
+      "report_verified": true,
+      "settings": {
+        "deduplicate": true
+      }
+    },
+    {
+      "file": "mixed_dates_aliases.xlsx",
+      "input_rows": 3,
+      "expected_retained": 3,
+      "actual_retained": 3,
+      "expected_net_revenue": 23.0,
+      "actual_net_revenue": 23.0,
+      "gross_sales": 30.5,
+      "return_revenue": -7.5,
+      "duplicates_removed": 0,
+      "invalid_rows_removed": 0,
+      "analysis_status": "completed",
+      "report_verified": true,
+      "settings": {
+        "day_first": true
+      }
+    },
+    {
+      "file": "large_retail_5000.csv",
+      "input_rows": 5000,
+      "expected_retained": 5000,
+      "actual_retained": 5000,
+      "expected_net_revenue": 38996.75,
+      "actual_net_revenue": 38996.75,
+      "gross_sales": 40111.5,
+      "return_revenue": -1114.75,
+      "duplicates_removed": 0,
+      "invalid_rows_removed": 0,
+      "analysis_status": "completed",
+      "report_verified": true,
+      "settings": {}
+    },
+    {
+      "file": "returns_only.csv",
+      "input_rows": 2,
+      "expected_retained": 2,
+      "actual_retained": 2,
+      "expected_net_revenue": -17.5,
+      "actual_net_revenue": -17.5,
+      "gross_sales": 0.0,
+      "return_revenue": -17.5,
+      "duplicates_removed": 0,
+      "invalid_rows_removed": 0,
+      "analysis_status": "completed",
+      "report_verified": true,
+      "settings": {}
+    }
+  ],
+  "rejected_uploads": [
+    {
+      "file": "empty.csv",
+      "http_status": 400,
+      "error": "The uploaded file is empty."
+    },
+    {
+      "file": "missing_columns.csv",
+      "http_status": 400,
+      "error": "Missing required columns: InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, Country"
+    },
+    {
+      "file": "damaged.xlsx",
+      "http_status": 400,
+      "error": "Invalid or damaged .xlsx workbook."
+    },
+    {
+      "file": "headers_only.csv",
+      "http_status": 400,
+      "error": "The file has no transaction rows."
+    },
+    {
+      "file": "all_invalid.csv",
+      "http_status": 400,
+      "error": "No valid transactions remain after validation; check dates, numeric values and invoice/product codes."
+    },
+    {
+      "file": "ambiguous_header.csv",
+      "http_status": 400,
+      "error": "Duplicate or ambiguous column names after normalization."
+    }
+  ]
+}

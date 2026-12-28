@@ -1,0 +1,1358 @@
+{
+  "dataset": {
+    "source": "demo.csv",
+    "input_rows": 170,
+    "input_columns": 8,
+    "retained_rows": 170,
+    "fields": [
+      "InvoiceNo",
+      "StockCode",
+      "Description",
+      "Quantity",
+      "InvoiceDate",
+      "UnitPrice",
+      "CustomerID",
+      "Country"
+    ],
+    "input_types": {
+      "InvoiceNo": "str",
+      "StockCode": "str",
+      "Description": "str",
+      "Quantity": "str",
+      "InvoiceDate": "str",
+      "UnitPrice": "str",
+      "CustomerID": "str",
+      "Country": "str"
+    },
+    "cleaned_types": {
+      "InvoiceNo": "string",
+      "StockCode": "string",
+      "Description": "string",
+      "Quantity": "int64",
+      "InvoiceDate": "datetime64[us]",
+      "UnitPrice": "int64",
+      "CustomerID": "string",
+      "Country": "string",
+      "Revenue": "float64",
+      "Type": "str",
+      "Cancellation": "bool",
+      "UnusualQuantity": "bool",
+      "UnusualPrice": "bool"
+    },
+    "stats": [
+      {
+        "field": "Quantity",
+        "count": 170,
+        "mean": 4.66,
+        "min": -1.0,
+        "median": 5.0,
+        "max": 9.0,
+        "std": 2.84
+      },
+      {
+        "field": "UnitPrice",
+        "count": 170,
+        "mean": 3.49,
+        "min": 2.0,
+        "median": 3.0,
+        "max": 5.0,
+        "std": 1.12
+      },
+      {
+        "field": "Revenue",
+        "count": 170,
+        "mean": 16.29,
+        "min": -5.0,
+        "median": 15.0,
+        "max": 45.0,
+        "std": 11.62
+      }
+    ],
+    "date_start": "2025-01-01",
+    "date_end": "2025-06-19",
+    "unique_products": 3,
+    "unique_countries": 2
+  },
+  "audit": {
+    "input_rows": 170,
+    "input_columns": 8,
+    "duplicates_detected": 0,
+    "duplicates_removed": 0,
+    "invalid_rows_removed": 0,
+    "retained_rows": 170,
+    "raw_missing": {
+      "InvoiceNo": 0,
+      "StockCode": 0,
+      "Description": 0,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "UnitPrice": 0,
+      "CustomerID": 0,
+      "Country": 0
+    },
+    "missing_or_invalid_critical": {
+      "InvoiceNo": 0,
+      "StockCode": 0,
+      "InvoiceDate": 0,
+      "Quantity": 0,
+      "UnitPrice": 0
+    },
+    "missing_customer_ids": 0,
+    "unknown_country_rows": 0,
+    "line_types": {
+      "Sale": 161,
+      "Return": 9
+    },
+    "cancelled_invoice_lines": 0,
+    "unusual_quantity_lines": 0,
+    "unusual_price_lines": 0,
+    "rules": [
+      "Required invoice, product, date, quantity and price must be valid; invalid lines are excluded.",
+      "Duplicate removal is optional; counts refer to normalized transaction fields.",
+      "Missing CustomerID stays anonymous; missing country becomes Unknown; missing description uses StockCode.",
+      "Signed revenue includes returns and adjustments. Negative price has adjustment priority; C invoice or negative quantity is a return.",
+      "Unusual quantity = zero or |quantity| ≥ max(100, 99th percentile); unusual price = nonpositive or |price| ≥ max(1000, 99th percentile). Flags do not remove lines."
+    ]
+  },
+  "kpis": {
+    "net_revenue": 2769.0,
+    "gross_sales": 2799.0,
+    "return_revenue": -30.0,
+    "adjustment_revenue": 0.0,
+    "invoices": 170,
+    "customers": 13,
+    "return_lines": 9,
+    "cancelled_lines": 0,
+    "rows": 170
+  },
+  "cases": [
+    {
+      "question": "Dataset profile and statistics",
+      "run_id": "d2b86eddd8664c6380c860ab9a0a95f1",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "profile",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {}
+        }
+      ],
+      "results": [
+        {
+          "tool": "profile",
+          "title": "Dataset profile",
+          "rows": [
+            {
+              "field": "InvoiceNo",
+              "input_type": "str",
+              "cleaned_type": "string"
+            },
+            {
+              "field": "StockCode",
+              "input_type": "str",
+              "cleaned_type": "string"
+            },
+            {
+              "field": "Description",
+              "input_type": "str",
+              "cleaned_type": "string"
+            },
+            {
+              "field": "Quantity",
+              "input_type": "str",
+              "cleaned_type": "int64"
+            },
+            {
+              "field": "InvoiceDate",
+              "input_type": "str",
+              "cleaned_type": "datetime64[us]"
+            },
+            {
+              "field": "UnitPrice",
+              "input_type": "str",
+              "cleaned_type": "int64"
+            },
+            {
+              "field": "CustomerID",
+              "input_type": "str",
+              "cleaned_type": "string"
+            },
+            {
+              "field": "Country",
+              "input_type": "str",
+              "cleaned_type": "string"
+            }
+          ],
+          "explanation": "170 input rows, 8 input fields; 170 rows retained. Coverage 2025-01-01 to 2025-06-19.",
+          "metric": null,
+          "definition": "",
+          "scope": "All retained transactions",
+          "chart": null,
+          "meta": {
+            "statistics": [
+              {
+                "field": "Quantity",
+                "count": 170,
+                "mean": 4.66,
+                "min": -1.0,
+                "median": 5.0,
+                "max": 9.0,
+                "std": 2.84
+              },
+              {
+                "field": "UnitPrice",
+                "count": 170,
+                "mean": 3.49,
+                "min": 2.0,
+                "median": 3.0,
+                "max": 5.0,
+                "std": 1.12
+              },
+              {
+                "field": "Revenue",
+                "count": 170,
+                "mean": 16.29,
+                "min": -5.0,
+                "median": 15.0,
+                "max": 45.0,
+                "std": 11.62
+              }
+            ]
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: profile"
+        },
+        {
+          "stage": "execute",
+          "message": "profile completed (attempt 1).",
+          "tool": "profile"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "profile"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Dataset profile — All retained transactions: 170 input rows, 8 input fields; 170 rows retained. Coverage 2025-01-01 to 2025-06-19.",
+      "model_note": ""
+    },
+    {
+      "question": "Identify missing CustomerID values and duplicates",
+      "run_id": "87adf15bff3d457c85d7e906aca7f9ae",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "quality",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {}
+        }
+      ],
+      "results": [
+        {
+          "tool": "quality",
+          "title": "Data quality and cleaning audit",
+          "rows": [
+            {
+              "check": "Input rows",
+              "count": 170
+            },
+            {
+              "check": "Duplicate rows detected",
+              "count": 0
+            },
+            {
+              "check": "Duplicates removed",
+              "count": 0
+            },
+            {
+              "check": "Invalid rows removed",
+              "count": 0
+            },
+            {
+              "check": "Retained rows",
+              "count": 170
+            },
+            {
+              "check": "Missing CustomerID (retained)",
+              "count": 0
+            },
+            {
+              "check": "Cancellation invoice lines",
+              "count": 0
+            },
+            {
+              "check": "Unusual quantity lines",
+              "count": 0
+            },
+            {
+              "check": "Unusual price lines",
+              "count": 0
+            },
+            {
+              "check": "Missing or invalid InvoiceNo",
+              "count": 0
+            },
+            {
+              "check": "Missing or invalid StockCode",
+              "count": 0
+            },
+            {
+              "check": "Missing or invalid InvoiceDate",
+              "count": 0
+            },
+            {
+              "check": "Missing or invalid Quantity",
+              "count": 0
+            },
+            {
+              "check": "Missing or invalid UnitPrice",
+              "count": 0
+            },
+            {
+              "check": "Input missing InvoiceNo",
+              "count": 0
+            },
+            {
+              "check": "Input missing StockCode",
+              "count": 0
+            },
+            {
+              "check": "Input missing Description",
+              "count": 0
+            },
+            {
+              "check": "Input missing Quantity",
+              "count": 0
+            },
+            {
+              "check": "Input missing InvoiceDate",
+              "count": 0
+            },
+            {
+              "check": "Input missing UnitPrice",
+              "count": 0
+            },
+            {
+              "check": "Input missing CustomerID",
+              "count": 0
+            },
+            {
+              "check": "Input missing Country",
+              "count": 0
+            }
+          ],
+          "explanation": "0 duplicate rows detected; 0 invalid rows removed; 0 retained lines have missing CustomerID.",
+          "metric": null,
+          "definition": "",
+          "scope": "Entire uploaded dataset",
+          "chart": null,
+          "meta": {
+            "rules": [
+              "Required invoice, product, date, quantity and price must be valid; invalid lines are excluded.",
+              "Duplicate removal is optional; counts refer to normalized transaction fields.",
+              "Missing CustomerID stays anonymous; missing country becomes Unknown; missing description uses StockCode.",
+              "Signed revenue includes returns and adjustments. Negative price has adjustment priority; C invoice or negative quantity is a return.",
+              "Unusual quantity = zero or |quantity| ≥ max(100, 99th percentile); unusual price = nonpositive or |price| ≥ max(1000, 99th percentile). Flags do not remove lines."
+            ]
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: quality"
+        },
+        {
+          "stage": "execute",
+          "message": "quality completed (attempt 1).",
+          "tool": "quality"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "quality"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Data quality and cleaning audit — Entire uploaded dataset: 0 duplicate rows detected; 0 invalid rows removed; 0 retained lines have missing CustomerID.",
+      "model_note": ""
+    },
+    {
+      "question": "Top five products by revenue",
+      "run_id": "d3a5748226e44a1ab093db6f2f856476",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "products",
+          "metric": "net_revenue",
+          "limit": 5,
+          "filters": {}
+        }
+      ],
+      "results": [
+        {
+          "tool": "products",
+          "title": "Product ranking",
+          "rows": [
+            {
+              "stock_code": "2",
+              "product": "Milk",
+              "net_revenue": 1087.0
+            },
+            {
+              "stock_code": "1",
+              "product": "Coffee",
+              "net_revenue": 935.0
+            },
+            {
+              "stock_code": "0",
+              "product": "Tea",
+              "net_revenue": 747.0
+            }
+          ],
+          "explanation": "Showing 3 result(s), ranked by net revenue. Highest: Milk (£1,087.00).",
+          "metric": "net_revenue",
+          "definition": "Signed Quantity × UnitPrice for all retained lines (including returns and adjustments).",
+          "scope": "All retained transactions",
+          "chart": {
+            "type": "bar",
+            "label": "product",
+            "value": "net_revenue"
+          },
+          "meta": {
+            "row_count": 170
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: products"
+        },
+        {
+          "stage": "execute",
+          "message": "products completed (attempt 1).",
+          "tool": "products"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "products"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Product ranking — All retained transactions: Showing 3 result(s), ranked by net revenue. Highest: Milk (£1,087.00).",
+      "model_note": ""
+    },
+    {
+      "question": "Compare countries by revenue",
+      "run_id": "4b98e3f6379642f9b9ecb50bd03095dc",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "countries",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {}
+        }
+      ],
+      "results": [
+        {
+          "tool": "countries",
+          "title": "Country ranking",
+          "rows": [
+            {
+              "country": "France",
+              "net_revenue": 1603.0
+            },
+            {
+              "country": "UK",
+              "net_revenue": 1166.0
+            }
+          ],
+          "explanation": "Showing 2 result(s), ranked by net revenue. Highest: France (£1,603.00).",
+          "metric": "net_revenue",
+          "definition": "Signed Quantity × UnitPrice for all retained lines (including returns and adjustments).",
+          "scope": "All retained transactions",
+          "chart": {
+            "type": "bar",
+            "label": "country",
+            "value": "net_revenue"
+          },
+          "meta": {
+            "row_count": 170
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: countries"
+        },
+        {
+          "stage": "execute",
+          "message": "countries completed (attempt 1).",
+          "tool": "countries"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "countries"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Country ranking — All retained transactions: Showing 2 result(s), ranked by net revenue. Highest: France (£1,603.00).",
+      "model_note": ""
+    },
+    {
+      "question": "Revenue for France only",
+      "run_id": "edab8a3d9524443abc7a725d2b69b23a",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "revenue",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {
+            "countries": [
+              "France"
+            ]
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "revenue",
+          "title": "Revenue and sales KPIs",
+          "rows": [
+            {
+              "metric": "net_revenue",
+              "value": 1603.0
+            },
+            {
+              "metric": "gross_sales",
+              "value": 1619.0
+            },
+            {
+              "metric": "return_revenue",
+              "value": -16.0
+            },
+            {
+              "metric": "adjustment_revenue",
+              "value": 0.0
+            },
+            {
+              "metric": "invoices",
+              "value": 85
+            },
+            {
+              "metric": "customers",
+              "value": 13
+            },
+            {
+              "metric": "return_lines",
+              "value": 4
+            },
+            {
+              "metric": "cancelled_lines",
+              "value": 0
+            },
+            {
+              "metric": "rows",
+              "value": 85
+            }
+          ],
+          "explanation": "Net Revenue: £1,603.00 across 85 matching lines.",
+          "metric": "net_revenue",
+          "definition": "Signed Quantity × UnitPrice for all retained lines (including returns and adjustments).",
+          "scope": "Country: France",
+          "chart": null,
+          "meta": {
+            "row_count": 85,
+            "selected_value": 1603.0
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: revenue"
+        },
+        {
+          "stage": "execute",
+          "message": "revenue completed (attempt 1).",
+          "tool": "revenue"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "revenue"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Revenue and sales KPIs — Country: France: Net Revenue: £1,603.00 across 85 matching lines.",
+      "model_note": ""
+    },
+    {
+      "question": "Revenue from 2025-02-01 to 2025-02-28",
+      "run_id": "be484407949044f9a2dc863e088a6a9b",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "revenue",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {
+            "start": "2025-02-01",
+            "end": "2025-02-28"
+          }
+        }
+      ],
+      "results": [
+        {
+          "tool": "revenue",
+          "title": "Revenue and sales KPIs",
+          "rows": [
+            {
+              "metric": "net_revenue",
+              "value": 461.0
+            },
+            {
+              "metric": "gross_sales",
+              "value": 468.0
+            },
+            {
+              "metric": "return_revenue",
+              "value": -7.0
+            },
+            {
+              "metric": "adjustment_revenue",
+              "value": 0.0
+            },
+            {
+              "metric": "invoices",
+              "value": 28
+            },
+            {
+              "metric": "customers",
+              "value": 13
+            },
+            {
+              "metric": "return_lines",
+              "value": 2
+            },
+            {
+              "metric": "cancelled_lines",
+              "value": 0
+            },
+            {
+              "metric": "rows",
+              "value": 28
+            }
+          ],
+          "explanation": "Net Revenue: £461.00 across 28 matching lines.",
+          "metric": "net_revenue",
+          "definition": "Signed Quantity × UnitPrice for all retained lines (including returns and adjustments).",
+          "scope": "Date: 2025-02-01 to 2025-02-28 (inclusive)",
+          "chart": null,
+          "meta": {
+            "row_count": 28,
+            "selected_value": 461.0
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: revenue"
+        },
+        {
+          "stage": "execute",
+          "message": "revenue completed (attempt 1).",
+          "tool": "revenue"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "revenue"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Revenue and sales KPIs — Date: 2025-02-01 to 2025-02-28 (inclusive): Net Revenue: £461.00 across 28 matching lines.",
+      "model_note": ""
+    },
+    {
+      "question": "Compare with previous month",
+      "run_id": "3b1339a008fe4a2f84ee87c634ac704d",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "compare_months",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {},
+          "periods": [
+            "2025-05",
+            "2025-06"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "tool": "compare_months",
+          "title": "Month-to-month comparison",
+          "rows": [
+            {
+              "month": "2025-05",
+              "rows": 31,
+              "net_revenue": 519.0
+            },
+            {
+              "month": "2025-06",
+              "rows": 19,
+              "net_revenue": 309.0
+            }
+          ],
+          "explanation": "2025-05: £519.00; 2025-06: £309.00. Change: £-210.00 (-40.46%). Dataset boundary makes 2025-06 potentially incomplete; compare with caution.",
+          "metric": "net_revenue",
+          "definition": "Signed Quantity × UnitPrice for all retained lines (including returns and adjustments).",
+          "scope": "All retained transactions",
+          "chart": {
+            "type": "bar",
+            "label": "month",
+            "value": "net_revenue"
+          },
+          "meta": {
+            "absolute_change": -210.0,
+            "percent_change": -40.46,
+            "note": "Change is second period minus first; percentage uses the absolute first-period value. Missing periods are not treated as zero."
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: compare_months"
+        },
+        {
+          "stage": "execute",
+          "message": "compare_months completed (attempt 1).",
+          "tool": "compare_months"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "compare_months"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Month-to-month comparison — All retained transactions: 2025-05: £519.00; 2025-06: £309.00. Change: £-210.00 (-40.46%). Dataset boundary makes 2025-06 potentially incomplete; compare with caution.",
+      "model_note": ""
+    },
+    {
+      "question": "Compare January and February 2025 revenue",
+      "run_id": "fbf9f93ecbb34ecfaca2f2f2218a7545",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "compare_months",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {},
+          "periods": [
+            "2025-01",
+            "2025-02"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "tool": "compare_months",
+          "title": "Month-to-month comparison",
+          "rows": [
+            {
+              "month": "2025-01",
+              "rows": 31,
+              "net_revenue": 476.0
+            },
+            {
+              "month": "2025-02",
+              "rows": 28,
+              "net_revenue": 461.0
+            }
+          ],
+          "explanation": "2025-01: £476.00; 2025-02: £461.00. Change: £-15.00 (-3.15%).",
+          "metric": "net_revenue",
+          "definition": "Signed Quantity × UnitPrice for all retained lines (including returns and adjustments).",
+          "scope": "All retained transactions",
+          "chart": {
+            "type": "bar",
+            "label": "month",
+            "value": "net_revenue"
+          },
+          "meta": {
+            "absolute_change": -15.0,
+            "percent_change": -3.15,
+            "note": "Change is second period minus first; percentage uses the absolute first-period value. Missing periods are not treated as zero."
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: compare_months"
+        },
+        {
+          "stage": "execute",
+          "message": "compare_months completed (attempt 1).",
+          "tool": "compare_months"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "compare_months"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Month-to-month comparison — All retained transactions: 2025-01: £476.00; 2025-02: £461.00. Change: £-15.00 (-3.15%).",
+      "model_note": ""
+    },
+    {
+      "question": "Show monthly revenue and top products",
+      "run_id": "a7021ebf94534419b1a1183e793c6a23",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "products",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {}
+        },
+        {
+          "tool": "monthly",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {}
+        }
+      ],
+      "results": [
+        {
+          "tool": "products",
+          "title": "Product ranking",
+          "rows": [
+            {
+              "stock_code": "2",
+              "product": "Milk",
+              "net_revenue": 1087.0
+            },
+            {
+              "stock_code": "1",
+              "product": "Coffee",
+              "net_revenue": 935.0
+            },
+            {
+              "stock_code": "0",
+              "product": "Tea",
+              "net_revenue": 747.0
+            }
+          ],
+          "explanation": "Showing 3 result(s), ranked by net revenue. Highest: Milk (£1,087.00).",
+          "metric": "net_revenue",
+          "definition": "Signed Quantity × UnitPrice for all retained lines (including returns and adjustments).",
+          "scope": "All retained transactions",
+          "chart": {
+            "type": "bar",
+            "label": "product",
+            "value": "net_revenue"
+          },
+          "meta": {
+            "row_count": 170
+          }
+        },
+        {
+          "tool": "monthly",
+          "title": "Monthly trend",
+          "rows": [
+            {
+              "month": "2025-01",
+              "net_revenue": 476.0
+            },
+            {
+              "month": "2025-02",
+              "net_revenue": 461.0
+            },
+            {
+              "month": "2025-03",
+              "net_revenue": 566.0
+            },
+            {
+              "month": "2025-04",
+              "net_revenue": 438.0
+            },
+            {
+              "month": "2025-05",
+              "net_revenue": 519.0
+            },
+            {
+              "month": "2025-06",
+              "net_revenue": 309.0
+            }
+          ],
+          "explanation": "6 represented month(s). Highest: 2025-03 (£566.00). The first and last months may be partial.",
+          "metric": "net_revenue",
+          "definition": "Signed Quantity × UnitPrice for all retained lines (including returns and adjustments).",
+          "scope": "All retained transactions",
+          "chart": {
+            "type": "line",
+            "label": "month",
+            "value": "net_revenue"
+          },
+          "meta": {
+            "row_count": 170
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: products, monthly"
+        },
+        {
+          "stage": "execute",
+          "message": "products completed (attempt 1).",
+          "tool": "products"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "products"
+        },
+        {
+          "stage": "execute",
+          "message": "monthly completed (attempt 1).",
+          "tool": "monthly"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "monthly"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Product ranking — All retained transactions: Showing 3 result(s), ranked by net revenue. Highest: Milk (£1,087.00).\n\nMonthly trend — All retained transactions: 6 represented month(s). Highest: 2025-03 (£566.00). The first and last months may be partial.",
+      "model_note": ""
+    },
+    {
+      "question": "Report cancellations and unusual quantities",
+      "run_id": "b996004b4e3045218096e86d26787b7c",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "transactions",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {},
+          "flag": "cancellations"
+        },
+        {
+          "tool": "transactions",
+          "metric": "net_revenue",
+          "limit": 10,
+          "filters": {},
+          "flag": "unusual_quantity"
+        }
+      ],
+      "results": [
+        {
+          "tool": "transactions",
+          "title": "Cancellations review",
+          "rows": [],
+          "explanation": "0 matching line(s); showing up to 10 records. Flags are not proof of an error or fraud.",
+          "metric": null,
+          "definition": "",
+          "scope": "All retained transactions",
+          "chart": null,
+          "meta": {
+            "matching_lines": 0,
+            "shown_lines": 0,
+            "sensitive": true
+          }
+        },
+        {
+          "tool": "transactions",
+          "title": "Unusual Quantity review",
+          "rows": [],
+          "explanation": "0 matching line(s); showing up to 10 records. Flags are not proof of an error or fraud.",
+          "metric": null,
+          "definition": "",
+          "scope": "All retained transactions",
+          "chart": null,
+          "meta": {
+            "matching_lines": 0,
+            "shown_lines": 0,
+            "sensitive": true
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: transactions, transactions"
+        },
+        {
+          "stage": "execute",
+          "message": "transactions completed (attempt 1).",
+          "tool": "transactions"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "transactions"
+        },
+        {
+          "stage": "execute",
+          "message": "transactions completed (attempt 1).",
+          "tool": "transactions"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "transactions"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Cancellations review — All retained transactions: 0 matching line(s); showing up to 10 records. Flags are not proof of an error or fraud.\n\nUnusual Quantity review — All retained transactions: 0 matching line(s); showing up to 10 records. Flags are not proof of an error or fraud.",
+      "model_note": ""
+    },
+    {
+      "question": "Gross sales",
+      "run_id": "4aa411e616794f2bbac1af78028ff477",
+      "backend": "local-cpu nodes",
+      "status": "completed",
+      "mode": "local planning",
+      "plan": [
+        {
+          "tool": "revenue",
+          "metric": "gross_sales",
+          "limit": 10,
+          "filters": {}
+        }
+      ],
+      "results": [
+        {
+          "tool": "revenue",
+          "title": "Revenue and sales KPIs",
+          "rows": [
+            {
+              "metric": "net_revenue",
+              "value": 2769.0
+            },
+            {
+              "metric": "gross_sales",
+              "value": 2799.0
+            },
+            {
+              "metric": "return_revenue",
+              "value": -30.0
+            },
+            {
+              "metric": "adjustment_revenue",
+              "value": 0.0
+            },
+            {
+              "metric": "invoices",
+              "value": 170
+            },
+            {
+              "metric": "customers",
+              "value": 13
+            },
+            {
+              "metric": "return_lines",
+              "value": 9
+            },
+            {
+              "metric": "cancelled_lines",
+              "value": 0
+            },
+            {
+              "metric": "rows",
+              "value": 170
+            }
+          ],
+          "explanation": "Gross Sales: £2,799.00 across 170 matching lines.",
+          "metric": "gross_sales",
+          "definition": "Revenue from ordinary sale lines only; excludes returns and adjustments.",
+          "scope": "All retained transactions",
+          "chart": null,
+          "meta": {
+            "row_count": 170,
+            "selected_value": 2799.0
+          }
+        }
+      ],
+      "errors": [],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "plan",
+          "message": "Using deterministic local intent routing."
+        },
+        {
+          "stage": "decompose",
+          "message": "Selected approved tools: revenue"
+        },
+        {
+          "stage": "execute",
+          "message": "revenue completed (attempt 1).",
+          "tool": "revenue"
+        },
+        {
+          "stage": "verify",
+          "message": "Result structure and applicable numeric checks passed.",
+          "tool": "revenue"
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Revenue and sales KPIs — All retained transactions: Gross Sales: £2,799.00 across 170 matching lines.",
+      "model_note": ""
+    },
+    {
+      "question": "Revenue for Atlantis",
+      "run_id": "d6035be5f30e4f14bf6fc0654f895728",
+      "backend": "local-cpu nodes",
+      "status": "clarification_required",
+      "mode": "local planning",
+      "plan": [],
+      "results": [],
+      "errors": [
+        "I could not match the requested filter to a known country/product or supported period. Use exact labels from the dataset."
+      ],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "clarify",
+          "message": "I could not match the requested filter to a known country/product or supported period. Use exact labels from the dataset."
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Not completed: I could not match the requested filter to a known country/product or supported period. Use exact labels from the dataset.",
+      "model_note": ""
+    },
+    {
+      "question": "Write a poem",
+      "run_id": "65c15fec8c7a47b18894b9ac8e58c9c4",
+      "backend": "local-cpu nodes",
+      "status": "unsupported",
+      "mode": "local planning",
+      "plan": [],
+      "results": [],
+      "errors": [
+        "This agent answers retail-data questions using approved tools only."
+      ],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "unsupported",
+          "message": "This agent answers retail-data questions using approved tools only."
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Not completed: This agent answers retail-data questions using approved tools only.",
+      "model_note": ""
+    },
+    {
+      "question": "Forecast next 28 days",
+      "run_id": "37f6f3d82ad74d67b3a1c4d174b3ec80",
+      "backend": "local-cpu nodes",
+      "status": "unsupported",
+      "mode": "local planning",
+      "plan": [],
+      "results": [],
+      "errors": [
+        "Predictive ML is outside the proposal scope. Enable the optional experimental ML extensions to use forecasting, segments or anomaly detection."
+      ],
+      "trace": [
+        {
+          "stage": "understand",
+          "message": "Inspect available schema and requested metric, scope and output."
+        },
+        {
+          "stage": "unsupported",
+          "message": "Predictive ML is outside the proposal scope. Enable the optional experimental ML extensions to use forecasting, segments or anomaly detection."
+        },
+        {
+          "stage": "response",
+          "message": "Prepared response using verified tool outputs."
+        }
+      ],
+      "answer": "Not completed: Predictive ML is outside the proposal scope. Enable the optional experimental ML extensions to use forecasting, segments or anomaly detection.",
+      "model_note": ""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+*.zip
+*.xlsx
+!tests/*.xlsx
+!validation_datasets/mixed_dates_aliases.xlsx
+!validation_datasets/invalid/damaged.xlsx
+!evidence/Upload_Report_*.zip
+!evidence/Uploaded_ML_*.zip
+!evidence/Verified_Demo_Report.zip
